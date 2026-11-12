@@ -2,14 +2,13 @@
 
 [![tests](https://github.com/regankight/es-hybrid-retrieval-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/regankight/es-hybrid-retrieval-benchmark/actions/workflows/tests.yml)
 
-A measured comparison of four retrieval strategies on a labeled scientific-retrieval dataset
-(BEIR SciFact): keyword search (BM25), dense search, hybrid search fused with Reciprocal Rank
-Fusion (RRF), and hybrid plus a cross-encoder reranker. Every number below has a confidence
-interval, latency is measured on held-out queries so a cache cannot flatter it, and every
-result can be regenerated from the artifacts committed in this repository.
+**Compares four ways to search with Elasticsearch, and measures which ones are worth shipping.**
 
-This is a reference implementation and benchmark, not a production service. The limits are
-stated in full below.
+- **Result:** hybrid search (BM25 + dense, fused with RRF) ranked results about **7% better** than keyword search (nDCG@10 0.654 → 0.702, 95% CI). An off-the-shelf reranker added **+357 ms per query** for no measurable gain.
+- **Why it matters:** a clear ship / don't-ship call backed by numbers, with latency measured so caching can't make it look faster than it is.
+- **Stack:** Python · Elasticsearch · RAG retrieval · hybrid search (BM25, dense, RRF) · reranking · retrieval evaluation (nDCG, Recall, MRR) · Docker · pytest · GitHub Actions
+
+This is a reference benchmark on a scientific-search dataset, not a production service. Limits are stated in full below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-dark.png">
